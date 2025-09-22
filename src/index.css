@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom scrollbar for webkit browsers */
+@layer base {
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #f1f1f1;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+  }
+}
+
+/* Code block improvements */
+pre {
+  scrollbar-width: thin;
+  scrollbar-color: #c1c1c1 #f1f1f1;
+}
+
+/* Responsive text sizing */
+@layer components {
+  .responsive-text {
+    @apply text-sm sm:text-base md:text-lg;
+  }
+
+  .code-block {
+    @apply bg-gray-900 text-white p-3 rounded text-sm overflow-x-auto font-mono;
+  }
+
+  .example-card {
+    @apply bg-gray-50 border-l-4 border-blue-500 p-4 rounded-r;
+  }
+}
+
+/* Smooth transitions */
+@layer utilities {
+  * {
+    transition: all 0.2s ease-in-out;
+  }
+}
+
+/* Focus states for accessibility */
+@layer base {
+  button:focus,
+  [role="button"]:focus,
+  input:focus,
+  select:focus,
+  textarea:focus {
+    @apply ring-2 ring-blue-500 ring-opacity-50 outline-none;
+  }
+}
+
+/* Custom animations */
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-in-out;
+  }
+  
+  .animate-slide-up {
+    animation: slideUp 0.3s ease-out;
+  }
+}
